@@ -9,22 +9,19 @@ NC='\033[0m' # No Color
 
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Midea AC IR Control - Python Menu${NC}"
-echo -e "${GREEN}========================================${NC}"
+echo -e="${GREEN}========================================${NC}"
 echo ""
 
 # Verificar si python3 está disponible
 if ! command -v python3 &> /dev/null; then
-    echo -e "${YError: python3 no está instalado}${NC}"
+    echo -e "${YELLOW}python3 no está instalado${NC}"
     exit 1
 fi
 
-# Directorio del script
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
-
-# Nombre del entorno virtual
-VENV_NAME="venv"
-VENV_PATH="$PROJECT_DIR/$VENV_NAME"
+# Rutas absolutas (el script está en /mnt/disk/src/raspberry_src/LIRC/iot_ac/script_tools/)
+SCRIPT ABSOLUTE PATH="/mnt/disk/src/raspberry_src/LIRC/iot_ac/script_tools/ejecutar_python.sh"
+PROJECT_DIR="/mnt/disk/src/raspberry_src/LIRC/iot_ac"
+VENV_PATH="$PROJECT_DIR/venv"
 
 # Crear entorno virtual si no existe
 if [ ! -d "$VENV_PATH" ]; then
@@ -49,10 +46,10 @@ pip install -q paho-mqtt 2>/dev/null || echo -e "${YELLOW}Advertencia: paho-mqtt
 echo ""
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Ejecutando menú Python...${NC}"
-echo -e "${GREEN}========================================${NC}"
+echo -e="${GREEN}========================================${NC}"
 echo ""
 
-# Ejecutar el menú Python
+# Ejecutar el menú Python (usando ruta absoluta)
 cd "$PROJECT_DIR"
 python3 ir_menu.py
 
