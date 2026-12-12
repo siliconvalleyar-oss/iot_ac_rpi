@@ -1,15 +1,15 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Iinclude
+CXXFLAGS = -std=c++17 -Wall -Isrc/include
 OBJDIR = obj
 BINDIR = bin
 TARGET = midea_ac
 
-SRCS = cpp/midea_ac.cpp
+SRCS = src/midea_ac.cpp
 OBJS = $(OBJDIR)/midea_ac.o
 
 all: $(BINDIR)/$(TARGET)
 
-$(OBJDIR)/%.o: cpp/%.cpp | $(OBJDIR)
+$(OBJDIR)/%.o: src/%.cpp | $(OBJDIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJDIR):
