@@ -25,6 +25,6 @@ clean:
 	rm -rf $(OBJDIR) $(BINDIR)
 
 run: $(BINDIR)/$(TARGET)
-	./$(TARGET) $(ARGS)
+	$(BINDIR)/$(TARGET) $(ARGS)
 
 .PHONY: all clean run
