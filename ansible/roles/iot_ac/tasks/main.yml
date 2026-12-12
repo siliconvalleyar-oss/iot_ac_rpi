@@ -1,0 +1,5 @@
+---
+
+- import_tasks: lirc.yml
+- import_tasks: htu21d.yml
+- import_tasks: iot.yml
