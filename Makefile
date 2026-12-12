@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Isrc/include
+CXXFLAGS = -std=c++17 -Wall -Iinclude
 OBJDIR = obj
 BINDIR = bin
 TARGET = midea_ac
