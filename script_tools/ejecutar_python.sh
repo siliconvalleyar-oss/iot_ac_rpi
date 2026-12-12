@@ -9,7 +9,7 @@ NC='\033[0m' # No Color
 
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Midea AC IR Control - Python Menu${NC}"
-echo -e="${GREEN}========================================${NC}"
+echo -e "${GREEN}========================================${NC}"
 echo ""
 
 # Verificar si python3 está disponible
@@ -19,7 +19,6 @@ if ! command -v python3 &> /dev/null; then
 fi
 
 # Rutas absolutas (el script está en /mnt/disk/src/raspberry_src/LIRC/iot_ac/script_tools/)
-SCRIPT ABSOLUTE PATH="/mnt/disk/src/raspberry_src/LIRC/iot_ac/script_tools/ejecutar_python.sh"
 PROJECT_DIR="/mnt/disk/src/raspberry_src/LIRC/iot_ac"
 VENV_PATH="$PROJECT_DIR/venv"
 
@@ -46,10 +45,10 @@ pip install -q paho-mqtt 2>/dev/null || echo -e "${YELLOW}Advertencia: paho-mqtt
 echo ""
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Ejecutando menú Python...${NC}"
-echo -e="${GREEN}========================================${NC}"
+echo -e "${GREEN}========================================${NC}"
 echo ""
 
-# Ejecutar el menú Python (usando ruta absoluta)
+# Ejecutar el menú Python
 cd "$PROJECT_DIR"
 python3 ir_menu.py
 
